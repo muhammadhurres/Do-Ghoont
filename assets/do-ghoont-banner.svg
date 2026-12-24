@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title description">
+  <title id="title">DoGhoont investor banner</title>
+  <desc id="description">Animated chai-inspired banner for DoGhoont in Sector H-9, Islamabad</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16110e"/>
+      <stop offset="0.72" stop-color="#29190f"/>
+      <stop offset="1" stop-color="#783a0d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d99b38"/>
+      <stop offset="1" stop-color="#f1ce8d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+  <circle cx="1040" cy="85" r="220" fill="#d99b38" opacity=".05"/>
+  <circle cx="1080" cy="55" r="125" fill="#d99b38" opacity=".07"/>
+
+  <g fill="none" stroke="#d99b38" stroke-width="5" stroke-linecap="round" opacity=".58">
+    <path d="M855 178 C825 145 890 119 865 75 C850 49 882 35 874 8">
+      <animate attributeName="d" dur="4s" repeatCount="indefinite"
+        values="M855 178 C825 145 890 119 865 75 C850 49 882 35 874 8;
+                M855 178 C835 142 866 119 878 78 C890 44 856 26 866 4;
+                M855 178 C825 145 890 119 865 75 C850 49 882 35 874 8"/>
+      <animate attributeName="opacity" values=".18;.72;.18" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M925 188 C895 155 960 129 935 85 C920 59 952 45 944 18">
+      <animate attributeName="d" dur="4.6s" repeatCount="indefinite"
+        values="M925 188 C895 155 960 129 935 85 C920 59 952 45 944 18;
+                M925 188 C906 152 938 129 948 88 C958 52 927 38 936 12;
+                M925 188 C895 155 960 129 935 85 C920 59 952 45 944 18"/>
+      <animate attributeName="opacity" values=".12;.64;.12" dur="4.6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <text x="66" y="92" fill="#f8f3ec" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="5">DO GHOONT • دو گھونٹ</text>
+  <text x="66" y="151" fill="url(#gold)" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="800">A Physical Brand. A Daily Habit.</text>
+  <text x="68" y="194" fill="#d9cbbb" font-family="Segoe UI,Arial,sans-serif" font-size="21">Controlled hospitality for the AI era • Sector H-9, Islamabad</text>
+  <text x="68" y="238" fill="#f8f3ec" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700">PKR 30 Lakh  •  24-Month Term  •  35% Monthly Profit Share</text>
+</svg>
