@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DoGhoont (دو گھونٹ) — Strategic Investment Memorandum (PKR 30 Lakh / ~$10,860 USD)</title>
+<style>
+  :root {
+    --bg-cream: #fbf9f6;
+    --bg-warm: #f3ede4;
+    --bg-card: #ffffff;
+    --bg-espresso: #16110e;
+    --chai-copper: #a85517;
+    --chai-dark: #783a0d;
+    --chai-gold: #d99b38;
+    --sage-green: #1b6b49;
+    --sage-tint: #eaf5f0;
+    --amber-tint: #fdf4e7;
+    --text-ink: #1e1712;
+    --text-soft: #5c5047;
+    --border-soft: #e4d9cb;
+    --shadow-elevated: 0 16px 38px rgba(22, 17, 14, 0.08);
+    --shadow-subtle: 0 4px 16px rgba(22, 17, 14, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg-cream);
+    color: var(--text-ink);
+    line-height: 1.72;
+    overflow-x: hidden;
+  }
+
+  .scroll-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--chai-copper), var(--chai-gold), var(--sage-green));
+    z-index: 9999;
+    transition: width 0.12s ease-out;
+  }
+
+  /* Navigation */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(251, 249, 246, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 12px 20px;
+  }
+
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo .urdu { color: var(--chai-copper); font-size: 21px; }
+
+  .nav-chapters {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .nav-chapters a {
+    text-decoration: none;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+
+  .nav-chapters a:hover { color: var(--chai-copper); }
+
+  .nav-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .toggle-btn {
+    background: var(--bg-espresso);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .toggle-btn.secondary {
+    background: var(--amber-tint);
+    color: var(--chai-dark);
+    border: 1px solid rgba(168, 85, 23, 0.3);
+  }
+
+  .toggle-btn:hover { background: var(--chai-copper); color: #fff; }
+
+  /* Reveal Animation */
+  .story-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .story-reveal.can-animate { opacity: 0; transform: translateY(22px); }
+  .story-reveal.can-animate.is-visible { opacity: 1; transform: translateY(0); }
+
+  /* Hero */
+  .opening-scene {
+    background: radial-gradient(circle at 82% 20%, #2e1e14 0%, #140e0a 84%);
+    color: #f8f3ec;
+    padding: 72px 20px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .steam-art {
+    position: absolute;
+    right: 5%;
+    bottom: 6%;
+    width: 240px;
+    height: 280px;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
+  .steam-path {
+    stroke: #d99b38;
+    stroke-width: 3.5;
+    fill: none;
+    stroke-linecap: round;
+    animation: steamRise 5s infinite ease-in-out;
+  }
+  .steam-path:nth-child(2) { animation-delay: 1.5s; }
+  .steam-path:nth-child(3) { animation-delay: 2.8s; }
+
+  @keyframes steamRise {
+    0% { transform: translateY(12px) scaleX(0.96); opacity: 0.2; }
+    50% { transform: translateY(-10px) scaleX(1.05); opacity: 0.8; }
+    100% { transform: translateY(-26px) scaleX(0.96); opacity: 0.1; }
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .scene-tag {
+    display: inline-block;
+    background: rgba(217, 155, 56, 0.16);
+    border: 1px solid rgba(217, 155, 56, 0.42);
+    color: #f0c67d;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  .scene-tag.urgent {
+    background: rgba(168, 85, 23, 0.35);
+    border-color: #d99b38;
+    color: #ffffff;
+  }
+
+  .opening-scene h1 {
+    font-size: clamp(30px, 4.8vw, 50px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    letter-spacing: -0.6px;
+  }
+  .opening-scene h1 span { color: var(--chai-gold); }
+
+  .narrative-lead {
+    font-size: clamp(15.5px, 2vw, 17.5px);
+    color: #dfd4c7;
+    max-width: 860px;
+    margin-bottom: 30px;
+    border-left: 3px solid var(--chai-gold);
+    padding-left: 18px;
+  }
+
+  .promise-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .promise-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .promise-card .big {
+    font-size: clamp(19px, 2.4vw, 22px);
+    font-weight: 800;
+    color: var(--chai-gold);
+  }
+
+  .promise-card .small {
+    font-size: 12.5px;
+    color: #cbbba8;
+    margin-top: 4px;
+  }
+
+  /* Sections */
+  .act {
+    padding: 68px 20px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .act.warm { background-color: var(--bg-warm); }
+
+  .act-label {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--chai-copper);
+    margin-bottom: 6px;
+  }
+
+  .act-heading {
+    font-size: clamp(24px, 3.6vw, 35px);
+    font-weight: 800;
+    color: var(--text-ink);
+    line-height: 1.22;
+    margin-bottom: 16px;
+    letter-spacing: -0.4px;
+  }
+
+  .thesis-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-left: 5px solid var(--chai-copper);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-subtle);
+    max-width: 980px;
+  }
+
+  .thesis-box .kicker {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--chai-copper);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+
+  .thesis-box p { font-size: 15.5px; color: var(--text-ink); }
+
+  /* Grids */
+  .shield-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .shield-box, .milestone, .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-subtle);
+    min-width: 0;
+  }
+
+  .card { box-shadow: var(--shadow-elevated); }
+
+  .shield-box h4, .milestone h3 {
+    font-size: 16.5px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--text-ink);
+  }
+
+  .shield-box p, .milestone p { font-size: 13.8px; color: var(--text-soft); }
+
+  .journey-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .m-badge {
+    display: inline-block;
+    background: var(--chai-copper);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .m-badge.green { background: var(--sage-green); }
+
+  .visual-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .card-title { font-size: 18px; font-weight: 800; color: var(--text-ink); }
+
+  .pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--sage-tint);
+    color: var(--sage-green);
+  }
+  .pill.amber { background: var(--amber-tint); color: var(--chai-copper); }
+
+  .chai-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+  .chai-item {
+    background: var(--bg-cream);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+  }
+  .chai-cup-icon { font-size: 26px; margin-bottom: 6px; }
+  .chai-name { font-size: 15.5px; font-weight: 800; }
+  .chai-tag { font-size: 21px; font-weight: 800; color: var(--chai-copper); margin: 4px 0; }
+  .chai-sub { font-size: 12px; color: var(--text-soft); }
+
+  .shift-bar {
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 14px 0;
+    border: 1px solid var(--border-soft);
+  }
+  .shift-seg {
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex: 1;
+  }
+
+  /* Simulator */
+  .sim-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .ctrl { margin-bottom: 18px; }
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .ctrl-val {
+    color: var(--chai-copper);
+    font-weight: 800;
+    background: var(--amber-tint);
+    padding: 2px 9px;
+    border-radius: 6px;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .ctrl-val.pop { transform: scale(1.07); }
+
+  input[type="number"] {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    background: var(--bg-cream);
+    color: var(--text-ink);
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+  }
+  input[type="number"]:focus {
+    border-color: var(--chai-copper);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(168, 85, 23, 0.14);
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--chai-copper) 0%, var(--chai-copper) var(--pct, 50%), #e4d9cb var(--pct, 50%), #e4d9cb 100%);
+    outline: none;
+    margin: 10px 0 4px;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3.5px solid var(--chai-copper);
+    box-shadow: 0 3px 10px rgba(22, 17, 14, 0.22);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3.5px solid var(--chai-copper);
+  }
+
+  .preset-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .p-btn {
+    background: var(--bg-warm);
+    border: 1.5px solid var(--border-soft);
+    color: var(--text-ink);
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .p-btn.active {
+    background: var(--chai-copper);
+    color: #fff;
+    border-color: var(--chai-copper);
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .kpi-tile {
+    background: var(--bg-cream);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 13px;
+  }
+  .kpi-tile .lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--text-soft); }
+  .kpi-tile .val {
+    font-size: clamp(15px, 1.8vw, 18px);
+    font-weight: 800;
+    color: var(--text-ink);
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-tile .val.pulse { transform: scale(1.04); }
+  .kpi-tile .sub { font-size: 11px; color: var(--sage-green); font-weight: 600; margin-top: 2px; }
+
+  .alloc-bar {
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    background: var(--bg-warm);
+    margin: 10px 0 8px;
+  }
+  .alloc-seg { height: 100%; transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  .alloc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 11.5px;
+    color: var(--text-soft);
+    margin-bottom: 14px;
+  }
+  .alloc-legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 10px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    padding: 9px 10px;
+    background: var(--bg-warm);
+    color: var(--text-soft);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-soft);
+    white-space: nowrap;
+  }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border-soft); }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+
+  .note-box {
+    background: var(--sage-tint);
+    border: 1px solid rgba(27, 107, 73, 0.25);
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #134a33;
+  }
+  .note-box.amber {
+    background: var(--amber-tint);
+    border-color: rgba(168, 85, 23, 0.28);
+    color: #6b360d;
+  }
+
+  .ledger-box {
+    max-height: 400px;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    background: #fff;
+    margin-top: 14px;
+  }
+  .ledger-box th { position: sticky; top: 0; z-index: 5; }
+
+  .cta-panel {
+    background: radial-gradient(circle at 80% 30%, #2e1e14 0%, #16110e 85%);
+    color: #f8f3ec;
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    margin-top: 26px;
+  }
+  .cta-panel h3 { font-size: clamp(22px, 3vw, 28px); margin-bottom: 10px; color: var(--chai-gold); }
+  .cta-panel p { max-width: 720px; margin: 0 auto 20px; color: #dfd4c7; font-size: 15px; }
+  .cta-btn {
+    display: inline-block;
+    background: var(--chai-copper);
+    color: #fff;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 14.5px;
+    transition: all 0.2s;
+  }
+  .cta-btn:hover { background: var(--chai-gold); color: var(--bg-espresso); }
+
+  .footer {
+    background: var(--bg-espresso);
+    color: #b8a898;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 13px;
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 960px) {
+    .sim-layout { grid-template-columns: 1fr; }
+    .journey-track { grid-template-columns: repeat(2, 1fr); }
+    .shield-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .promise-strip { grid-template-columns: repeat(2, 1fr); }
+    .visual-duo { grid-template-columns: 1fr; }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .act { padding: 48px 14px; }
+    .opening-scene { padding: 52px 14px 58px; }
+    .card, .shield-box, .milestone { padding: 18px 16px; border-radius: 14px; }
+    .nav-chapters { display: none; }
+    .preset-row { grid-template-columns: 1fr; }
+    .chai-pair { grid-template-columns: 1fr; }
+    .shift-bar { flex-direction: column; }
+    .kpi-strip { grid-template-columns: 1fr; }
+    .promise-strip { grid-template-columns: 1fr; }
+    .journey-track { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-bar" id="scrollBar"></div>
+
+<!-- Navigation -->
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <span>DoGhoont</span> <span class="urdu">دو گھونٹ</span>
+    </a>
+    <div class="nav-chapters">
+      <a href="#act1" data-en="01. AI-Proof Thesis" data-hinglish="01. Physical Moat">01. AI-Proof Thesis</a>
+      <a href="#act2" data-en="02. 24-Month Roadmap" data-hinglish="02. 24-Mahine Ka Safar">02. 24-Month Roadmap</a>
+      <a href="#act3" data-en="03. Operations &amp; Menu" data-hinglish="03. Shop aur Chai">03. Operations &amp; Menu</a>
+      <a href="#act4" data-en="04. Financial Model" data-hinglish="04. Live Hisab Kitab">04. Financial Model</a>
+    </div>
+    <div class="nav-actions">
+      <button class="toggle-btn secondary" id="currBtn" onclick="toggleCurrency()">Currency: PKR / USD</button>
+      <button class="toggle-btn" id="langBtn" onclick="toggleLang()">Read in Hinglish</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="opening-scene" id="top">
+  <svg class="steam-art" viewBox="0 0 200 240">
+    <path class="steam-path" d="M65,200 C45,155 85,125 65,75 C50,40 75,20 70,5" />
+    <path class="steam-path" d="M105,210 C85,160 125,130 105,70 C90,35 115,15 110,0" />
+    <path class="steam-path" d="M145,200 C125,155 165,125 145,75 C130,40 155,20 150,5" />
+  </svg>
+
+  <div class="container">
+    <div class="badge-row story-reveal">
+      <span class="scene-tag" data-en="DoGhoont • Strategic Investment Memorandum" data-hinglish="DoGhoont • 24-Mahine Ka Investment Plan">DoGhoont • Strategic Investment Memorandum</span>
+      <span class="scene-tag urgent" data-en="Allocation Window Closing Soon" data-hinglish="Investor Openings Jaldi Band Ho Rahi Hain">Allocation Window Closing Soon</span>
+    </div>
+
+    <h1 class="story-reveal" data-en="AI replaces software.<br>It does not replace <span>a physical table and a daily habit.</span>" data-hinglish="AI software ko replace kar sakta hai.<br>Magar <span>ek chai (tea) table aur rozana ki aadat ko nahi.</span>">
+      AI replaces software.<br>It does not replace <span>a physical table and a daily habit.</span>
+    </h1>
+
+    <div class="narrative-lead story-reveal" data-en="As generative AI compresses digital margins and makes software effortless to clone, capital is rotating toward defensible, cash-generative physical brands. DoGhoont is a chai (tea) cafe in Sector H-9, Islamabad engineered with enterprise loss-prevention controls. We are raising PKR 30 lakh (3 million PKR / ~$10,860 USD) for a larger space, elevated vintage desi (traditional South Asian) interior, upgraded tech controls, heavy marketing, and an extended liquidity runway — offering 100% principal amortization within 24 months plus a 35% monthly profit distribution." data-hinglish="Aaj AI digital apps ko dino mein copy kar raha hai, is liye samajhdar capital mehfooz physical brands ki taraf ja raha hai. DoGhoont Sector H-9, Islamabad ka chai (tea) cafe hai jisme digital POS aur live CCTV controls hain. Hum PKR 30 lakh (3 million PKR / ~$10,860 USD) raise kar rahe hain bare venue, vintage desi interior, tech controls, marketing aur cash reserve ke liye — jahan investor ko 24 mahine mein 100% asal raqam wapas aur 35% mahana munafa milta hai.">
+      As generative AI compresses digital margins and makes software effortless to clone, capital is rotating toward defensible, cash-generative physical brands. DoGhoont is a chai (tea) cafe in Sector H-9, Islamabad engineered with enterprise loss-prevention controls. We are raising PKR 30 lakh (3 million PKR / ~$10,860 USD) for a larger space, elevated vintage desi (traditional South Asian) interior, upgraded tech controls, heavy marketing, and an extended liquidity runway — offering 100% principal amortization within 24 months plus a 35% monthly profit distribution.
+    </div>
+
+    <div class="promise-strip story-reveal">
+      <div class="promise-card">
+        <div class="big">PKR 30 Lakh (~$10.9K)</div>
+        <div class="small" data-en="3 million PKR target • Single or syndicated silent partners" data-hinglish="3 million PKR target • Ek ya multiple silent investors">3 million PKR target • Single or syndicated silent partners</div>
+      </div>
+      <div class="promise-card">
+        <div class="big">100% Principal Exit</div>
+        <div class="small" data-en="Full principal amortization completed by Month 24" data-hinglish="24 mahine ke end par poori asal raqam wapas">Full principal amortization completed by Month 24</div>
+      </div>
+      <div class="promise-card">
+        <div class="big">35% Monthly Share</div>
+        <div class="small" data-en="Passive monthly net profit distribution • Zero daily work" data-hinglish="Har munafa mahine 35% hissa • Koi daily kaam nahi">Passive monthly net profit distribution • Zero daily work</div>
+      </div>
+      <div class="promise-card">
+        <div class="big">Day 25 Start</div>
+        <div class="small" data-en="24-day warmup absorbed inside dedicated reserve buffer" data-hinglish="Shuru ke 24 din warmup — official hisab Day 25 se">24-day warmup absorbed inside dedicated reserve buffer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: THESIS & GOVERNANCE -->
+<section class="act" id="act1">
+  <div class="container">
+    <div class="act-label story-reveal" data-en="Section 01 • AI-Era Thesis &amp; Downside Protection" data-hinglish="Section 01 • Bunyadi Soch aur Safety">Section 01 • AI-Era Thesis &amp; Downside Protection</div>
+    <h2 class="act-heading story-reveal" data-en="Why Disciplined Physical Hospitality Outlasts Digital Hype" data-hinglish="DoGhoont Digital Hype Se Zyada Mehfooz Kyun Hai?">Why Disciplined Physical Hospitality Outlasts Digital Hype</h2>
+
+    <div class="thesis-box story-reveal">
+      <div class="kicker" data-en="The Physical Moat + Digital Control Architecture" data-hinglish="Physical Brand + Digital Control">The Physical Moat + Digital Control Architecture</div>
+      <p data-en="Traditional cafes fail from three avoidable vulnerabilities: unmonitored cash shrinkage, under-capitalized marketing, and running out of liquidity reserve during ramp-up. DoGhoont neutralizes all three before launch. Every cup — including traditional kulhad (clay cup) service — is logged via tokenized POS reconciliation, backed by live mobile CCTV and a transparent digital khata (accounting ledger). All investor structuring, confidentiality, and payout remittance terms are executed directly through the managing operator via a formal written agreement upon commitment." data-hinglish="Aam cafes teen wajuhat se fail hote hain: cash leakage, kam marketing budget, aur shuru mein reserve khatam hona. DoGhoont launch se pehle hi ye teeno risks khatam karta hai. Har cup (kulhad clay cup samet) POS token par darj hota hai, live CCTV aur digital khata (ledger) ke sath. Tamam dealings aur payout mechanics formal written agreement ke zariye seedha operator ke through hoti hain.">
+        Traditional cafes fail from three avoidable vulnerabilities: unmonitored cash shrinkage, under-capitalized marketing, and running out of liquidity reserve during ramp-up. DoGhoont neutralizes all three before launch. Every cup — including traditional kulhad (clay cup) service — is logged via tokenized POS reconciliation, backed by live mobile CCTV and a transparent digital khata (accounting ledger). All investor structuring, confidentiality, and payout remittance terms are executed directly through the managing operator via a formal written agreement upon commitment.
+      </p>
+    </div>
+
+    <div class="shield-grid story-reveal">
+      <div class="shield-box">
+        <h4>1. Expanded Sector H-9 Flagship &amp; Fit-Out</h4>
+        <p>The upgraded <strong>PKR 30 lakh (~$10,860 USD)</strong> allocation secures a larger commercial footprint in <strong>Sector H-9, Islamabad</strong> with an elevated vintage desi (traditional South Asian) interior — capturing dense student, commuter, and late-night hostel demand.</p>
+      </div>
+      <div class="shield-box">
+        <h4>2. Zero Revenue Leakage Governance</h4>
+        <p>Every order passes through a <strong>POS Tablet &amp; Thermal Receipt Printer</strong> paired with <strong>24/7 live mobile CCTV</strong> over cash and prep counters, plus routine milk-to-cup yield audits in a digital khata (accounting ledger).</p>
+      </div>
+      <div class="shield-box">
+        <h4>3. Conservative ≤ PKR 20,000/Day Cap</h4>
+        <p>Every financial projection is strictly stress-tested beneath a <strong>PKR 20,000 daily gross sales ceiling</strong>. This ensures operations fund full payroll, rent, marketing, and inventory scaling without relying on optimistic hype.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: 24-MONTH LIFECYCLE -->
+<section class="act warm" id="act2">
+  <div class="container">
+    <div class="act-label story-reveal" data-en="Section 02 • Capital Lifecycle" data-hinglish="Section 02 • 24-Mahine Ka Safar">Section 02 • Capital Lifecycle</div>
+    <h2 class="act-heading story-reveal" data-en="From Launch Deployment To Clean 24-Month Principal Exit" data-hinglish="Day 1 Setup Se Month 24 Ke Clean Exit Tak">From Launch Deployment To Clean 24-Month Principal Exit</h2>
+
+    <div class="journey-track">
+      <div class="milestone story-reveal">
+        <span class="m-badge">DAYS 1 TO 24</span>
+        <h3>Fit-Out, Marketing &amp; Warmup</h3>
+        <p>Venue build-out, POS/CCTV deployment, targeted launch ads, and soft opening. Initial warmup burn is explicitly funded out of the dedicated bank reserve before the term clock starts.</p>
+      </div>
+      <div class="milestone story-reveal">
+        <span class="m-badge green">DAY 25 LAUNCH</span>
+        <h3>Official Term Commencement</h3>
+        <p>Month 1 begins on Day 25 once daily operations, delivery channels, and local footfall rhythm are stabilized — backed by transparent POS reporting.</p>
+      </div>
+      <div class="milestone story-reveal">
+        <span class="m-badge">MONTHS 1 TO 24</span>
+        <h3>35% Monthly Net Profit Share</h3>
+        <p>Every profitable month, after fixed OpEx and volume-scaled grocery are settled, the investor receives <strong>35% of net profit</strong> passively with zero operational duties.</p>
+      </div>
+      <div class="milestone story-reveal">
+        <span class="m-badge green">END OF MONTH 24</span>
+        <h3>100% Principal Amortization</h3>
+        <p>At Month 24 close, <strong>100% of the initial principal</strong> is returned via a dedicated sinking reserve built alongside operations, after which full ownership vests with management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: OPERATIONS & MENU -->
+<section class="act" id="act3">
+  <div class="container">
+    <div class="act-label story-reveal" data-en="Section 03 • Store Operations" data-hinglish="Section 03 • Cafe Operations">Section 03 • Store Operations</div>
+    <h2 class="act-heading story-reveal" data-en="Two Signature SKUs, 12-Hour Demand &amp; Lean 3-Role Crew" data-hinglish="2 Signature Chai, 12 Ghante Ki Shift aur Lean Team">Two Signature SKUs, 12-Hour Demand &amp; Lean 3-Role Crew</h2>
+
+    <div class="visual-duo">
+      <div class="card story-reveal">
+        <div class="card-top">
+          <span class="card-title">Focused Launch Menu (2 Core Items)</span>
+          <span class="pill">Minimal Perishable Spoilage</span>
+        </div>
+        <p style="font-size:14px; color:var(--text-soft);">Two high-velocity offerings drive rapid cup turnaround during peak campus rush while eliminating slow-moving inventory waste:</p>
+        <div class="chai-pair">
+          <div class="chai-item">
+            <div class="chai-cup-icon">&#9749;</div>
+            <div class="chai-name">Normal Chai (Tea)</div>
+            <div class="chai-tag">PKR 120</div>
+            <div class="chai-sub">High-frequency daily student &amp; commuter staple (~$0.43)</div>
+          </div>
+          <div class="chai-item">
+            <div class="chai-cup-icon">&#10024;</div>
+            <div class="chai-name">Special Chai (Tea)</div>
+            <div class="chai-tag">PKR 150</div>
+            <div class="chai-sub">Slow-brewed signature cardamom blend (~$0.54)</div>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>Volume-Indexed Grocery:</strong> Base dairy/grocery starts at <strong>PKR 50,000/mo</strong> and scales proportionally with recorded POS cup volume — aligning raw spend strictly with cash receipts.
+        </div>
+      </div>
+
+      <div class="card story-reveal">
+        <div class="card-top">
+          <span class="card-title">Operating Window: 2:00 PM – 2:00 AM</span>
+          <span class="pill amber">Peak Demand Alignment</span>
+        </div>
+        <p style="font-size:14px; color:var(--text-soft);">Hours capture afternoon dismissals, evening commercial flow, and late-night hostel demand without idle morning labor overhead:</p>
+        <div class="shift-bar">
+          <div class="shift-seg" style="background:#f4e3ce; color:#69370e;">2 PM – 6 PM<br><span style="font-weight:400;font-size:11px;">Campus Rush</span></div>
+          <div class="shift-seg" style="background:#e5c39b; color:#4a2607;">6 PM – 10 PM<br><span style="font-weight:400;font-size:11px;">Evening Traffic</span></div>
+          <div class="shift-seg" style="background:#231811; color:#f0c67d;">10 PM – 2 AM<br><span style="font-weight:400;font-size:11px;">Late-Night Orders</span></div>
+        </div>
+        <ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:7px; margin-top:10px;">
+          <li><strong>Managing Operator (PKR 40,000/mo):</strong> On-site oversight, daily POS reconciliation, quality control, and investor reporting.</li>
+          <li><strong>3-Role Operating Crew (PKR 60,000/mo total):</strong> Chai (tea) chef, floor server, and local delivery rider.</li>
+          <li><strong>Omnichannel Acquisition:</strong> Walk-ins, WhatsApp pre-orders, Foodpanda storefront, and geo-targeted social ads funded directly from the 30-lakh raise.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: INTERACTIVE FINANCIAL SIMULATOR -->
+<section class="act warm" id="act4">
+  <div class="container">
+    <div class="act-label story-reveal" data-en="Section 04 • Interactive Financial Model" data-hinglish="Section 04 • Live Financial Model">Section 04 • Interactive Financial Model</div>
+    <h2 class="act-heading story-reveal" data-en="Adjust Capital Tier &amp; Daily Sales — Real-Time Unit Economics" data-hinglish="Investment Aur Daily Sale Adjust Karein — Live Hisab">Adjust Capital Tier &amp; Daily Sales — Real-Time Unit Economics</h2>
+
+    <div class="thesis-box story-reveal">
+      <div class="kicker"><span>Corrected Allocation &amp; Redemption Logic</span></div>
+      <p>Defaulted to our locked <strong>PKR 30 Lakh (3 million PKR / ~$10,860 USD)</strong> flagship raise. Toggle between <strong>PKR</strong>, <strong>USD</strong>, or <strong>PKR / USD</strong> in the top bar. Daily revenue remains conservatively capped at <strong>≤ PKR 20,000/day</strong> across all tiers. Unlike earlier drafts, the <strong>24-day warmup buffer</strong> is tracked explicitly and the <strong>Principal Redemption Reserve</strong> builds cleanly from operating cash flow without double-counting the Month-24 lump-sum exit.</p>
+    </div>
+
+    <div class="sim-layout story-reveal">
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Model Parameters</span>
+          <span class="pill" id="tierBadge">Flagship Expansion: 30 Lakhs</span>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <span>Investment Capital (PKR)</span>
+            <span class="ctrl-val" id="lakhLbl">30.00 Lakhs</span>
+          </div>
+          <input type="number" id="invInput" value="3000000" min="1000000" max="5000000" step="50000">
+          <input type="range" id="invSlider" value="3000000" min="1000000" max="5000000" step="50000">
+          <div class="preset-row">
+            <button type="button" class="p-btn" data-cap="1000000">10L (Base Entry)</button>
+            <button type="button" class="p-btn" data-cap="2000000">20L (Scaled H-9)</button>
+            <button type="button" class="p-btn active" data-cap="3000000">30L (~$10.9K Flagship)</button>
+            <button type="button" class="p-btn" data-cap="4000000">40L (Multi-Unit)</button>
+          </div>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <span>Daily Gross Sales (Cap: PKR 20,000)</span>
+            <span class="ctrl-val" id="saleLbl">PKR 17,500 / day</span>
+          </div>
+          <input type="range" id="saleSlider" value="17500" min="11000" max="20000" step="500">
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <span>Menu Mix: Normal (120) / Special (150)</span>
+            <span class="ctrl-val" id="mixLbl">60% Normal / 40% Special</span>
+          </div>
+          <input type="range" id="mixSlider" value="40" min="0" max="100" step="10">
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <span>Operating Days / Month (Post-Day 25)</span>
+            <span class="ctrl-val" id="dayLbl">28 Days / Month</span>
+          </div>
+          <input type="range" id="daySlider" value="28" min="25" max="30" step="1">
+        </div>
+
+        <div class="note-box" id="bufNote"></div>
+        <div class="note-box amber" id="locNote"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Live P&amp;L &amp; Capital Deployment</span>
+          <span class="pill amber" id="cupBadge">Avg Cup: PKR 132</span>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-tile">
+            <div class="lbl">Monthly Revenue</div>
+            <div class="val" id="kRev"></div>
+            <div class="sub" id="kCups"></div>
+          </div>
+          <div class="kpi-tile">
+            <div class="lbl">Net Profit (Mo 2+)</div>
+            <div class="val" style="color:var(--sage-green);" id="kProf"></div>
+            <div class="sub" id="kMo1"></div>
+          </div>
+          <div class="kpi-tile">
+            <div class="lbl">Investor 35% / Mo</div>
+            <div class="val" style="color:var(--chai-copper);" id="kInv35"></div>
+            <div class="sub" id="k24Prof"></div>
+          </div>
+          <div class="kpi-tile">
+            <div class="lbl">Total Cash Return</div>
+            <div class="val" id="kTot"></div>
+            <div class="sub" id="kTotSub"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+          <span>Upfront Capital Deployment</span>
+          <span style="color:var(--chai-copper);" id="capTotLbl"></span>
+        </div>
+        <div class="alloc-bar">
+          <div class="alloc-seg" id="barLoc" style="background:#a85517;"></div>
+          <div class="alloc-seg" id="barFurn" style="background:#d99b38;"></div>
+          <div class="alloc-seg" id="barTech" style="background:#3b82f6;"></div>
+          <div class="alloc-seg" id="barMkt" style="background:#8b5cf6;"></div>
+          <div class="alloc-seg" id="barRes" style="background:#1b6b49;"></div>
+        </div>
+        <div class="alloc-legend">
+          <span><i class="dot" style="background:#a85517;"></i> Space &amp; Lease</span>
+          <span><i class="dot" style="background:#d99b38;"></i> Vintage Fit-Out</span>
+          <span><i class="dot" style="background:#3b82f6;"></i> Tech, POS &amp; CCTV</span>
+          <span><i class="dot" style="background:#8b5cf6;"></i> Marketing &amp; Ads</span>
+          <span><i class="dot" style="background:#1b6b49;"></i> Liquidity &amp; Expansion Reserve</span>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Capital Deployment Pillar</th><th class="num">Allocation</th></tr></thead>
+            <tbody id="capTable"></tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:18px 0 8px; font-size:14px;">Monthly Operating Expenses (Deducted Prior to 35% Split)</h4>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Operating Expense Category</th><th class="num">Monthly Cost</th></tr></thead>
+            <tbody id="opexTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card story-reveal" style="margin-top:24px;">
+      <div class="card-top">
+        <span class="card-title">24-Month Cashflow &amp; Principal Redemption Schedule</span>
+        <span class="pill">Term Begins Day 25 • FX Rate: 1 USD ≈ 276.56 PKR</span>
+      </div>
+      <div class="ledger-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Term Month</th>
+              <th class="num">Gross Sales</th>
+              <th class="num">OpEx</th>
+              <th class="num">Net Profit</th>
+              <th class="num">Investor 35%</th>
+              <th class="num">Operator 65%</th>
+              <th class="num">Net Sinking Reserve</th>
+              <th class="num">Cumulative Investor Cash</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:11.5px; color:var(--text-soft); margin-top:10px;">Note: Net Sinking Reserve tracks cumulative funds set aside toward the Month-24 principal return (initial cash buffer + monthly reserve contribution, capped at committed principal). Actual remittance and payout dates are codified in the formal written agreement.</p>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-panel story-reveal">
+      <h3>Investor Openings Are Closing Soon</h3>
+      <p>The managing operator stays out of the public spotlight to preserve focus on execution, while every investor discussion, verification step, and written agreement runs directly and confidentially through me. Both local Pakistani and overseas/foreign allocations are structured via formal written agreement upon commitment.</p>
+      <a href="#top" class="cta-btn" onclick="alert('To proceed, reply or send a direct message with PROFIT on LinkedIn to receive the confidential agreement terms.'); return false;">Comment "PROFIT" or DM Directly</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>DoGhoont (دو گھونٹ)</strong> • Sector H-9, Islamabad • 2:00 PM – 2:00 AM • PKR 30 Lakh (~$10,860 USD) Target • Conservative Cap ≤ PKR 20,000/day
+</footer>
+
+<script>
+  var FX_RATE = 276.56;
+  var lang = 'en';
+  var currMode = 'both'; // 'pkr', 'usd', 'both'
+
+  function fmtMoney(pkrVal) {
+    var sign = pkrVal < 0 ? "-" : "";
+    var absP = Math.round(Math.abs(pkrVal));
+    var absU = Math.round(Math.abs(pkrVal) / FX_RATE);
+    var sP = "PKR " + absP.toLocaleString("en-PK");
+    var sU = "$" + absU.toLocaleString("en-US");
+    if (currMode === 'pkr') return sign + sP;
+    if (currMode === 'usd') return sign + sU;
+    return sign + sP + " (" + sign + sU + ")";
+  }
+
+  function fmtCompact(pkrVal) {
+    var sign = pkrVal < 0 ? "-" : "";
+    var absP = Math.round(Math.abs(pkrVal));
+    var absU = Math.round(Math.abs(pkrVal) / FX_RATE);
+    if (currMode === 'pkr') return sign + "PKR " + absP.toLocaleString("en-PK");
+    if (currMode === 'usd') return sign + "$" + absU.toLocaleString("en-US");
+    return sign + "PKR " + absP.toLocaleString("en-PK") + " / $" + absU.toLocaleString("en-US");
+  }
+
+  function toggleCurrency() {
+    if (currMode === 'both') currMode = 'pkr';
+    else if (currMode === 'pkr') currMode = 'usd';
+    else currMode = 'both';
+    var lbl = currMode === 'both' ? 'Currency: PKR / USD' : (currMode === 'pkr' ? 'Currency: PKR' : 'Currency: USD');
+    document.getElementById('currBtn').innerText = lbl;
+    calculatePlan();
+  }
+
+  function toggleLang() {
+    lang = (lang === 'en') ? 'hinglish' : 'en';
+    document.getElementById('langBtn').innerText = (lang === 'en') ? "Read in Hinglish" : "Read in English";
+    document.querySelectorAll('[data-en]').forEach(function(el) {
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+  }
+
+  function updateRangeFill(el) {
+    if (!el) return;
+    var min = parseFloat(el.min) || 0;
+    var max = parseFloat(el.max) || 100;
+    var val = parseFloat(el.value) || min;
+    var pct = Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100));
+    el.style.setProperty('--pct', pct + '%');
+  }
+
+  function pulseBadge(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('pop', 'pulse');
+    void el.offsetWidth;
+    el.classList.add(el.classList.contains('ctrl-val') ? 'pop' : 'pulse');
+    clearTimeout(el._t);
+    el._t = setTimeout(function() { el.classList.remove('pop', 'pulse'); }, 220);
+  }
+
+  window.addEventListener('scroll', function() {
+    var st = document.documentElement.scrollTop || document.body.scrollTop;
+    var sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('scrollBar').style.width = (sh > 0 ? (st / sh) * 100 : 0) + "%";
+  });
+
+  function setupScrolly() {
+    if ('IntersectionObserver' in window) {
+      var els = document.querySelectorAll('.story-reveal');
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+      }, { threshold: 0.08 });
+      els.forEach(function(el) { el.classList.add('can-animate'); obs.observe(el); });
+    }
+  }
+
+  function getValidatedCap(enforce) {
+    var el = document.getElementById('invInput');
+    var v = parseFloat(String(el.value || '').replace(/,/g, ''));
+    if (isNaN(v)) { v = 3000000; if (enforce) el.value = v; }
+    else if (v < 1000000) { v = 1000000; if (enforce) el.value = v; }
+    else if (v > 5000000) { v = 5000000; if (enforce) el.value = v; }
+    return v;
+  }
+
+  function syncPreset(cap) {
+    document.querySelectorAll('.p-btn').forEach(function(b) {
+      b.classList.toggle('active', parseFloat(b.getAttribute('data-cap')) === cap);
+    });
+  }
+
+  function calculatePlan(key) {
+    var cap = getValidatedCap(false);
+    var saleSl = document.getElementById('saleSlider');
+    var mixSl = document.getElementById('mixSlider');
+    var daySl = document.getElementById('daySlider');
+    var invSl = document.getElementById('invSlider');
+
+    var daily = Math.min(20000, parseFloat(saleSl.value) || 17500);
+    var spPct = parseInt(mixSl.value, 10); if (isNaN(spPct)) spPct = 40;
+    var nmPct = 100 - spPct;
+    var days = parseInt(daySl.value, 10) || 28;
+
+    updateRangeFill(invSl); updateRangeFill(saleSl); updateRangeFill(mixSl); updateRangeFill(daySl);
+
+    var avgCup = (nmPct / 100) * 120 + (spPct / 100) * 150;
+    var cups = Math.round(daily / avgCup);
+
+    var ratio = cap / 3000000;
+    var uLoc, uFurn, uTech, uMkt, mRent, mBills, tier;
+
+    if (cap <= 1250000) {
+      tier = "Base Entry Tier (10L)";
+      uLoc = 300000; uFurn = 250000; uTech = 100000; uMkt = 0;
+      mRent = 70000; mBills = 90000;
+    } else if (cap <= 2200000) {
+      tier = "Scaled H-9 Venue Tier";
+      uLoc = 450000; uFurn = 450000; uTech = 200000; uMkt = 250000;
+      mRent = 85000; mBills = 95000;
+    } else {
+      tier = "Flagship 30L Expansion Tier";
+      uLoc = Math.round((600000 * ratio) / 10000) * 10000;
+      uFurn = Math.round((650000 * ratio) / 10000) * 10000;
+      uTech = Math.round((250000 * ratio) / 10000) * 10000;
+      uMkt = Math.round((500000 * ratio) / 10000) * 10000;
+      mRent = 95000; mBills = 100000;
+    }
+
+    var totUp = uLoc + uFurn + uTech + uMkt;
+    var bankBuf = Math.max(0, cap - totUp);
+    var deposit = Math.max(0, uLoc - mRent);
+
+    var mStaff = 60000, mOwn = 40000, mTech = 10000;
+    var mRev = daily * days;
+    var extraRev = Math.max(0, mRev - (11500 * days));
+    var mGroc = Math.round(50000 + (extraRev * 0.155));
+
+    var opex2 = mRent + mStaff + mOwn + mBills + mGroc + mTech;
+    var opex1 = opex2 - mRent;
+
+    var prof2 = mRev - opex2;
+    var prof1 = mRev - opex1;
+
+    var inv2 = prof2 > 0 ? prof2 * 0.35 : 0;
+    var inv1 = prof1 > 0 ? prof1 * 0.35 : 0;
+    var tot24Prof = inv1 + (inv2 * 23);
+    var totCash = cap + tot24Prof;
+
+    var lks = (cap / 100000).toFixed(2);
+    document.getElementById('lakhLbl').innerText = lks + " Lakhs (" + fmtCompact(cap) + ")";
+    document.getElementById('saleLbl').innerText = fmtCompact(daily) + " / day";
+    document.getElementById('mixLbl').innerText = nmPct + "% Normal / " + spPct + "% Special";
+    document.getElementById('dayLbl').innerText = days + " Days / Month";
+    document.getElementById('tierBadge').innerText = tier;
+    document.getElementById('cupBadge').innerText = "Avg Cup: PKR " + Math.round(avgCup) + " • ~" + cups + " Cups/Day";
+
+    if (key === 'cap') pulseBadge('lakhLbl');
+    if (key === 'sale') pulseBadge('saleLbl');
+    if (key === 'mix') pulseBadge('mixLbl');
+    if (key === 'day') pulseBadge('dayLbl');
+
+    document.getElementById('bufNote').innerHTML =
+      "<strong>Liquidity &amp; Expansion Reserve:</strong> Initial deployment totals <strong>" + fmtCompact(totUp) + "</strong>, holding <strong>" + fmtCompact(bankBuf) + "</strong> untouched as a working-capital reserve (absorbing the 24-day warmup window) and expansion buffer.";
+    document.getElementById('locNote').innerHTML =
+      "<strong>Governance &amp; Remittance:</strong> Preferred flagship site is Sector H-9, Islamabad. Funds release via formal written agreement; foreign/local transfers and monthly payouts follow agreed contract schedules.";
+
+    document.getElementById('kRev').innerText = fmtCompact(mRev);
+    document.getElementById('kCups').innerText = "~" + cups + " cups/day × " + days + "d";
+    document.getElementById('kProf').innerText = fmtCompact(prof2);
+    document.getElementById('kMo1').innerText = "Mo 1 Profit: " + fmtCompact(prof1);
+    document.getElementById('kInv35').innerText = fmtCompact(inv2);
+    document.getElementById('k24Prof').innerText = "24-Mo Profit: " + fmtCompact(tot24Prof);
+    document.getElementById('kTot').innerText = fmtCompact(totCash);
+    document.getElementById('kTotSub').innerText = "Principal + 24-Mo Yield";
+
+    if (key) { pulseBadge('kRev'); pulseBadge('kProf'); pulseBadge('kInv35'); pulseBadge('kTot'); }
+
+    var denom = Math.max(cap, totUp);
+    document.getElementById('capTotLbl').innerText = fmtCompact(cap) + " (100%)";
+    document.getElementById('barLoc').style.width = ((uLoc / denom) * 100).toFixed(1) + "%";
+    document.getElementById('barFurn').style.width = ((uFurn / denom) * 100).toFixed(1) + "%";
+    document.getElementById('barTech').style.width = ((uTech / denom) * 100).toFixed(1) + "%";
+    document.getElementById('barMkt').style.width = ((uMkt / denom) * 100).toFixed(1) + "%";
+    document.getElementById('barRes').style.width = ((bankBuf / denom) * 100).toFixed(1) + "%";
+
+    document.getElementById('capTable').innerHTML =
+      '<tr><td>Larger Space Security + 1st Month Rent (H-9, Islamabad)</td><td class="num">' + fmtMoney(uLoc) + '</td></tr>' +
+      '<tr><td>Elevated Vintage Desi Interior Fit-Out &amp; Equipment</td><td class="num">' + fmtMoney(uFurn) + '</td></tr>' +
+      '<tr><td>Upgraded Tech Controls (POS, Live CCTV &amp; Digital Khata)</td><td class="num">' + fmtMoney(uTech) + '</td></tr>' +
+      '<tr><td>Dedicated Launch Marketing &amp; Acquisition Ads Budget</td><td class="num">' + fmtMoney(uMkt) + '</td></tr>' +
+      '<tr><td><strong style="color:var(--sage-green);">Extended Cash Reserve &amp; Expansion Runway</strong></td><td class="num" style="color:var(--sage-green);">' + fmtMoney(bankBuf) + '</td></tr>' +
+      '<tr style="background:var(--bg-warm);"><td><strong>Total Capital Committed</strong></td><td class="num" style="color:var(--chai-copper);"><strong>' + fmtMoney(cap) + '</strong></td></tr>';
+
+    document.getElementById('opexTable').innerHTML =
+      '<tr><td>Shop Rent (Month 2–24; Month 1 prepaid above)</td><td class="num">' + fmtMoney(mRent) + '</td></tr>' +
+      '<tr><td>3-Role Crew (Chai Chef, Server, Delivery Rider)</td><td class="num">' + fmtMoney(mStaff) + '</td></tr>' +
+      '<tr><td>Managing Operator Compensation</td><td class="num">' + fmtMoney(mOwn) + '</td></tr>' +
+      '<tr><td>Gas, Electricity &amp; High-Speed Internet Utilities</td><td class="num">' + fmtMoney(mBills) + '</td></tr>' +
+      '<tr><td>Grocery &amp; Dairy Supplies (50k Base + Volume-Scaled)</td><td class="num">' + fmtMoney(mGroc) + '</td></tr>' +
+      '<tr><td>POS Software &amp; Tech Maintenance</td><td class="num">' + fmtMoney(mTech) + '</td></tr>' +
+      '<tr style="background:var(--bg-warm);"><td><strong>Total Monthly OpEx (Mo 2–24)</strong></td><td class="num"><strong>' + fmtMoney(opex2) + '</strong></td></tr>';
+
+    var rows = "";
+    var cumProf = 0;
+    var baseReserve = bankBuf + deposit;
+    var monthlySink = Math.max(0, (cap - baseReserve) / 24);
+    var runningReserve = baseReserve;
+
+    for (var m = 1; m <= 24; m++) {
+      var ox = (m === 1) ? opex1 : opex2;
+      var pf = mRev - ox;
+      var i35 = pf > 0 ? pf * 0.35 : 0;
+      var o65 = pf > 0 ? pf * 0.65 : 0;
+      cumProf += i35;
+      runningReserve = Math.min(cap, runningReserve + monthlySink);
+      var lump = (m === 24) ? cap : 0;
+      var cumCash = cumProf + lump;
+      var bg = (m === 24) ? ' style="background:var(--sage-tint);"' : '';
+      var tag = (m === 1) ? ' <span style="font-size:10px;color:var(--sage-green);">(Day 25)</span>' : ((m === 24) ? ' <span style="font-size:10px;color:var(--chai-copper);">(Principal Exit)</span>' : '');
+
+      rows += '<tr' + bg + '>' +
+        '<td><strong>Mo ' + m + '</strong>' + tag + '</td>' +
+        '<td class="num">' + fmtCompact(mRev) + '</td>' +
+        '<td class="num">' + fmtCompact(ox) + '</td>' +
+        '<td class="num" style="color:var(--sage-green);">' + fmtCompact(pf) + '</td>' +
+        '<td class="num" style="color:var(--chai-copper);">' + fmtCompact(i35) + '</td>' +
+        '<td class="num">' + fmtCompact(o65) + '</td>' +
+        '<td class="num">' + fmtCompact(runningReserve) + '</td>' +
+        '<td class="num"><strong>' + fmtCompact(cumCash) + '</strong></td>' +
+      '</tr>';
+    }
+    document.getElementById('ledgerBody').innerHTML = rows;
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    setupScrolly();
+    var invIn = document.getElementById('invInput');
+    var invSl = document.getElementById('invSlider');
+    var saleSl = document.getElementById('saleSlider');
+    var mixSl = document.getElementById('mixSlider');
+    var daySl = document.getElementById('daySlider');
+
+    ['input', 'change'].forEach(function(evt) {
+      saleSl.addEventListener(evt, function() { calculatePlan('sale'); });
+      mixSl.addEventListener(evt, function() { calculatePlan('mix'); });
+      daySl.addEventListener(evt, function() { calculatePlan('day'); });
+      invSl.addEventListener(evt, function() {
+        invIn.value = invSl.value;
+        syncPreset(parseFloat(invSl.value));
+        calculatePlan('cap');
+      });
+    });
+
+    invIn.addEventListener('input', function() {
+      var v = getValidatedCap(false);
+      invSl.value = v;
+      syncPreset(v);
+      calculatePlan('cap');
+    });
+    invIn.addEventListener('blur', function() {
+      var v = getValidatedCap(true);
+      invSl.value = v;
+      syncPreset(v);
+      calculatePlan('cap');
+    });
+
+    document.querySelectorAll('.p-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var v = parseFloat(this.getAttribute('data-cap'));
+        invIn.value = v;
+        invSl.value = v;
+        syncPreset(v);
+        calculatePlan('cap');
+      });
+    });
+
+    calculatePlan();
+  });
+</script>
+</body>
+</html>
