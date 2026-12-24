@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://do-ghoont.vercel.app/sitemap.xml
