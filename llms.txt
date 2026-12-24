@@ -1,0 +1,11 @@
+# DoGhoont
+
+> A proposed chai café concept in Sector H-9, Islamabad, with an operating plan and illustrative financial model.
+
+## Project resources
+
+- [Interactive proposal](https://do-ghoont.vercel.app/doghoont-proposal.html): Business concept, proposed operations, and illustrative financial model.
+- [Repository overview](https://github.com/muhammadhurres/Do-Ghoont): Source files for the proposal website.
+- [README](https://github.com/muhammadhurres/Do-Ghoont/blob/main/README.md): Project details, assumptions, and risk disclosures.
+
+Financial figures are proposals and illustrative estimates, not guarantees or investment advice.

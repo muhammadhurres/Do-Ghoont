@@ -6,6 +6,10 @@
 
 **A controlled, cash-generative hospitality concept in Sector H-9, Islamabad**
 
+[View the DoGhoont chai café proposal and interactive operating model](https://do-ghoont.vercel.app/)
+
+Created and maintained by [Muhammad Hurres](https://github.com/muhammadhurres).
+
 [![Strategic Memorandum](https://img.shields.io/badge/Interactive_Memorandum-Open_Now-a85517?style=for-the-badge)](./doghoont-proposal.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1b6b49?style=for-the-badge)](./LICENSE)
 [![Location](https://img.shields.io/badge/Sector_H--9-Islamabad-d99b38?style=for-the-badge)](#location)
